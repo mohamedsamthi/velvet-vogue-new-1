@@ -1,0 +1,795 @@
+<?php
+// Database configuration and functions
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'velvet_vogue');
+
+// Create connection
+try {
+    $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
+    $pdo = null;
+}
+
+// Women's Fashion Products Data
+function getWomensProducts($pdo) {
+    return [
+        [
+            'ProductID' => 11,
+            'ProductName' => 'Elegant Summer Dress',
+            'Description' => 'Beautiful floral summer dress with lightweight fabric. Perfect for warm weather occasions.',
+            'Size' => 'S,M,L,XL',
+            'Color' => 'Floral Print',
+            'Price' => 79.99,
+            'StockQuantity' => 30,
+            'ImageURL' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Dresses',
+            'Rating' => 4.6
+        ],
+        [
+            'ProductID' => 12,
+            'ProductName' => 'Designer Handbag',
+            'Description' => 'Luxurious designer handbag with multiple compartments and premium finish.',
+            'Size' => 'One Size',
+            'Color' => 'Black',
+            'Price' => 129.99,
+            'StockQuantity' => 20,
+            'ImageURL' => 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Bags',
+            'Rating' => 4.8
+        ],
+        [
+            'ProductID' => 13,
+            'ProductName' => 'Casual Blouse',
+            'Description' => 'Comfortable and stylish casual blouse for everyday wear.',
+            'Size' => 'XS,S,M,L',
+            'Color' => 'White',
+            'Price' => 39.99,
+            'StockQuantity' => 45,
+            'ImageURL' => 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Tops',
+            'Rating' => 4.3
+        ],
+        [
+            'ProductID' => 14,
+            'ProductName' => 'Skinny Jeans',
+            'Description' => 'Perfect fitting skinny jeans with stretch comfort.',
+            'Size' => '26,28,30,32',
+            'Color' => 'Blue',
+            'Price' => 49.99,
+            'StockQuantity' => 35,
+            'ImageURL' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Jeans',
+            'Rating' => 4.4
+        ],
+        [
+            'ProductID' => 15,
+            'ProductName' => 'Evening Gown',
+            'Description' => 'Stunning evening gown for special occasions and parties.',
+            'Size' => 'S,M,L,XL',
+            'Color' => 'Red',
+            'Price' => 149.99,
+            'StockQuantity' => 15,
+            'ImageURL' => 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Gowns',
+            'Rating' => 4.7
+        ],
+        [
+            'ProductID' => 16,
+            'ProductName' => 'Casual Skirt',
+            'Description' => 'Comfortable casual skirt perfect for office and outings.',
+            'Size' => 'S,M,L',
+            'Color' => 'Navy Blue',
+            'Price' => 35.99,
+            'StockQuantity' => 40,
+            'ImageURL' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Skirts',
+            'Rating' => 4.2
+        ],
+        [
+            'ProductID' => 17,
+            'ProductName' => 'Winter Coat',
+            'Description' => 'Warm and stylish winter coat with premium insulation.',
+            'Size' => 'S,M,L,XL',
+            'Color' => 'Beige',
+            'Price' => 89.99,
+            'StockQuantity' => 25,
+            'ImageURL' => 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Coats',
+            'Rating' => 4.5
+        ],
+        [
+            'ProductID' => 18,
+            'ProductName' => 'Sports Leggings',
+            'Description' => 'High-performance sports leggings with moisture-wicking fabric.',
+            'Size' => 'XS,S,M,L,XL',
+            'Color' => 'Black',
+            'Price' => 29.99,
+            'StockQuantity' => 60,
+            'ImageURL' => 'https://images.unsplash.com/photo-1506629905607-e48b0e67d879?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Activewear',
+            'Rating' => 4.6
+        ],
+        [
+            'ProductID' => 19,
+            'ProductName' => 'Designer Heels',
+            'Description' => 'Elegant designer heels for formal occasions.',
+            'Size' => '6,7,8,9',
+            'Color' => 'Silver',
+            'Price' => 69.99,
+            'StockQuantity' => 30,
+            'ImageURL' => 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'Footwear',
+            'Rating' => 4.4
+        ],
+        [
+            'ProductID' => 20,
+            'ProductName' => 'Casual T-shirt',
+            'Description' => 'Comfortable cotton t-shirt for everyday casual wear.',
+            'Size' => 'XS,S,M,L,XL',
+            'Color' => 'Pink',
+            'Price' => 24.99,
+            'StockQuantity' => 55,
+            'ImageURL' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'Category' => 'T-Shirts',
+            'Rating' => 4.3
+        ]
+    ];
+}
+
+$womensProducts = getWomensProducts($pdo);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Fashion - Velvet Vogue</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2B48C;
+            --accent-color: #A52A2A;
+            --gold-color: #FFD700;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 76px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #e91e63 0%, #9c27b0 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .product-card {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .card-img-container {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(139, 69, 19, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            width: 80%;
+        }
+        
+        .btn-quick-view {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quick-view:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-add-cart {
+            background: var(--gold-color);
+            color: #333;
+            border: 2px solid var(--gold-color);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-add-cart:hover {
+            background: transparent;
+            color: var(--gold-color);
+            transform: translateY(-2px);
+        }
+        
+        .price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 69, 19, 0.3);
+        }
+        
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .rating {
+            color: var(--gold-color);
+            font-size: 0.9rem;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            margin-top: 80px;
+        }
+        
+        .cart-counter {
+            font-size: 0.7rem;
+            padding: 0.25em 0.4em;
+        }
+        
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .dropdown-item {
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .success-popup {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 1050;
+            min-width: 300px;
+            animation: slideInRight 0.5s, slideOutRight 0.5s 2.5s forwards;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="customer-dashboard.php">
+                <i class="fas fa-crown me-2" style="color: var(--gold-color);"></i>
+                <span style="background: linear-gradient(45deg, #FFD700, #D2B48C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold;">
+                    VELVET VOGUE
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="customer-dashboard.php">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="customer-categories.php">
+                            <i class="fas fa-th-large me-1"></i>Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mens-fashion.php">
+                            <i class="fas fa-male me-1"></i>Men's Fashion
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="womens-fashion.php">
+                            <i class="fas fa-female me-1"></i>Women's Fashion
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-shopping-bag me-1"></i>Shop
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="customer-categories.php"><i class="fas fa-th-large me-2"></i>All Categories</a></li>
+                            <li><a class="dropdown-item" href="accessories.php"><i class="fas fa-gem me-2"></i>Accessories</a></li>
+                            <li><a class="dropdown-item" href="footwear.php"><i class="fas fa-shoe-prints me-2"></i>Footwear</a></li>
+                            <li><a class="dropdown-item" href="ethnic-wear.php"><i class="fas fa-tshirt me-2"></i>Ethnic Wear</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <!-- Always show Cart and Back button -->
+                    <a href="cart.php" class="btn btn-outline-light me-2 position-relative">
+                        <i class="fas fa-shopping-cart"></i> Cart 
+                        <span class="badge bg-danger cart-counter position-absolute top-0 start-100 translate-middle">0</span>
+                    </a>
+                    <a href="customer-categories.php" class="btn btn-outline-light">
+                        <i class="fas fa-arrow-left me-1"></i> Back
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">WOMEN'S FASHION COLLECTION</h1>
+            <p class="hero-subtitle">Discover Elegant Styles for the Modern Woman</p>
+            <a href="#productsSection" class="btn btn-light btn-lg">
+                <i class="fas fa-arrow-down me-2"></i>EXPLORE COLLECTION
+            </a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productsSection" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="section-title display-4">WOMEN'S COLLECTION</h2>
+                    <p class="text-center text-muted lead">Elegant fashion items curated for the modern woman</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <?php foreach ($womensProducts as $product): ?>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card product-card h-100">
+                            <span class="category-badge"><?php echo $product['Category']; ?></span>
+                            <div class="card-img-container">
+                                <img src="<?php echo $product['ImageURL']; ?>" 
+                                     class="card-img-top" alt="<?php echo $product['ProductName']; ?>">
+                                <div class="product-overlay">
+                                    <div class="action-buttons">
+                                        <button class="btn btn-quick-view quick-view-btn" 
+                                                data-product='<?php echo json_encode($product); ?>'>
+                                            <i class="fas fa-eye me-1"></i>QUICK VIEW
+                                        </button>
+                                        <button class="btn btn-add-cart add-to-cart-btn"
+                                                data-product-id="<?php echo $product['ProductID']; ?>"
+                                                data-product-name="<?php echo htmlspecialchars($product['ProductName']); ?>"
+                                                data-product-price="<?php echo $product['Price']; ?>"
+                                                data-product-image="<?php echo $product['ImageURL']; ?>">
+                                            <i class="fas fa-cart-plus me-1"></i>ADD TO CART
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold"><?php echo $product['ProductName']; ?></h5>
+                                <p class="card-text text-muted flex-grow-1"><?php echo $product['Description']; ?></p>
+                                
+                                <!-- Size and Color -->
+                                <div class="mb-2">
+                                    <small class="text-muted d-block">
+                                        <i class="fas fa-ruler me-1"></i>Size: <?php echo $product['Size']; ?>
+                                    </small>
+                                    <small class="text-muted d-block">
+                                        <i class="fas fa-palette me-1"></i>Color: <?php echo $product['Color']; ?>
+                                    </small>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+                                    <div>
+                                        <span class="price">$<?php echo $product['Price']; ?></span>
+                                        <div class="rating">
+                                            <?php for($i = 1; $i <= 5; $i++): ?>
+                                                <i class="fas fa-star<?php echo $i <= floor($product['Rating']) ? '' : '-half-alt'; ?>"></i>
+                                            <?php endfor; ?>
+                                            <small class="text-muted">(<?php echo $product['Rating']; ?>)</small>
+                                        </div>
+                                    </div>
+                                    <?php if ($product['StockQuantity'] > 0): ?>
+                                        <small class="text-success">
+                                            <i class="fas fa-check-circle me-1"></i> In Stock
+                                        </small>
+                                    <?php else: ?>
+                                        <small class="text-danger">
+                                            <i class="fas fa-times-circle me-1"></i> Out of Stock
+                                        </small>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="text-white mb-3">
+                        <i class="fas fa-crown me-2" style="color: var(--gold-color);"></i>
+                        VELVET VOGUE
+                    </h4>
+                    <p class="text-light">Your premier destination for luxury fashion and accessories. Experience elegance redefined with our curated collections.</p>
+                    <div class="social-links">
+                        <a href="#" class="me-3" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="me-3" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="me-3" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="text-white mb-3">SHOP</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="customer-categories.php" class="text-light text-decoration-none">All Categories</a></li>
+                        <li class="mb-2"><a href="mens-fashion.php" class="text-light text-decoration-none">Men's Fashion</a></li>
+                        <li class="mb-2"><a href="womens-fashion.php" class="text-light text-decoration-none">Women's Fashion</a></li>
+                        <li class="mb-2"><a href="accessories.php" class="text-light text-decoration-none">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-white mb-3">CATEGORIES</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="accessories.php" class="text-light text-decoration-none">Accessories</a></li>
+                        <li class="mb-2"><a href="footwear.php" class="text-light text-decoration-none">Footwear</a></li>
+                        <li class="mb-2"><a href="ethnic-wear.php" class="text-light text-decoration-none">Ethnic Wear</a></li>
+                        <li class="mb-2"><a href="customer-categories.php" class="text-light text-decoration-none">View All</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-white mb-3">STORE INFO</h5>
+                    <ul class="list-unstyled text-light">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            123 Fashion Avenue, Style District
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            +1 (555) 123-4567
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            hello@velvetvogue.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="bg-light">
+            
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-light mb-0">
+                        &copy; 2024 Velvet Vogue. Crafted with <i class="fas fa-heart text-danger"></i> for fashion lovers.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-light mb-0">
+                        Premium Fashion Destination
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="quickViewContent">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="alert alert-success success-popup d-none" role="alert" id="successPopup">
+        <i class="fas fa-check-circle me-2"></i>
+        <span id="successMessage"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Women\'s Fashion Page Loaded');
+        
+        const quickViewModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+        
+        // Quick View functionality
+        document.querySelectorAll('.quick-view-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const product = JSON.parse(this.getAttribute('data-product'));
+                showQuickView(product);
+            });
+        });
+        
+        // Add to Cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                const productPrice = this.getAttribute('data-product-price');
+                const productImage = this.getAttribute('data-product-image');
+                
+                addToCart(productId, productName, productPrice, productImage);
+            });
+        });
+        
+        function showQuickView(product) {
+            const content = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="${product.ImageURL}" class="img-fluid rounded" alt="${product.ProductName}">
+                    </div>
+                    <div class="col-md-6">
+                        <h3>${product.ProductName}</h3>
+                        <p class="text-muted">${product.Description}</p>
+                        <div class="mb-3">
+                            <span class="h4 text-primary">$${product.Price}</span>
+                            <span class="badge bg-success ms-2">${product.Category}</span>
+                        </div>
+                        <div class="mb-3">
+                            <strong>Size:</strong> ${product.Size}<br>
+                            <strong>Color:</strong> ${product.Color}<br>
+                            <strong>Stock:</strong> 
+                            <span class="${product.StockQuantity > 0 ? 'text-success' : 'text-danger'}">
+                                ${product.StockQuantity > 0 ? product.StockQuantity + ' items available' : 'Out of Stock'}
+                            </span>
+                        </div>
+                        <div class="rating mb-3">
+                            ${generateStars(product.Rating)}
+                            <span class="text-muted">(${product.Rating})</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg add-to-cart-modal"
+                                    data-product-id="${product.ProductID}"
+                                    data-product-name="${product.ProductName}"
+                                    data-product-price="${product.Price}"
+                                    data-product-image="${product.ImageURL}">
+                                <i class="fas fa-cart-plus me-2"></i>ADD TO CART
+                            </button>
+                            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                Continue Shopping
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('quickViewContent').innerHTML = content;
+            quickViewModal.show();
+            
+            // Re-attach event listener for add to cart in modal
+            const modalAddToCartBtn = document.querySelector('#quickViewContent .add-to-cart-modal');
+            if (modalAddToCartBtn) {
+                modalAddToCartBtn.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    const productName = this.getAttribute('data-product-name');
+                    const productPrice = this.getAttribute('data-product-price');
+                    const productImage = this.getAttribute('data-product-image');
+                    addToCart(productId, productName, productPrice, productImage);
+                    quickViewModal.hide();
+                });
+            }
+        }
+        
+        function generateStars(rating) {
+            let stars = '';
+            for(let i = 1; i <= 5; i++) {
+                if(i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star text-warning"></i>';
+                } else if(i === Math.ceil(rating) && !Number.isInteger(rating)) {
+                    stars += '<i class="fas fa-star-half-alt text-warning"></i>';
+                } else {
+                    stars += '<i class="far fa-star text-warning"></i>';
+                }
+            }
+            return stars;
+        }
+        
+        function addToCart(productId, productName, productPrice, productImage) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.productId === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    productId: productId,
+                    productName: productName,
+                    productPrice: parseFloat(productPrice),
+                    productImage: productImage,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCounter();
+            
+            // Show success popup
+            showSuccessPopup('"' + productName + '" added to cart successfully!');
+        }
+        
+        function updateCartCounter() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCounter = document.querySelector('.cart-counter');
+            if (cartCounter) {
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCounter.textContent = totalItems;
+            }
+        }
+        
+        function showSuccessPopup(message) {
+            const popup = document.getElementById('successPopup');
+            const messageElement = document.getElementById('successMessage');
+            
+            messageElement.textContent = message;
+            popup.classList.remove('d-none');
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                popup.classList.add('d-none');
+            }, 3000);
+        }
+        
+        // Initialize cart counter
+        updateCartCounter();
+        
+        // Smooth scroll for explore button
+        document.querySelector('a[href="#productsSection"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('#productsSection').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+    </script>
+</body>
+</html>
